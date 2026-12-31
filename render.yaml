@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: solvercf-bot
+    runtime: python
+    plan: starter
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: python reg2_bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.5
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: solvercf-data
+      mountPath: /var/data
+      sizeGB: 1
